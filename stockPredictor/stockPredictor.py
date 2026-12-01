@@ -8,9 +8,6 @@
 # 2. Use linear regression to make a prediction.
 # 3. Create a line chart showing past prices and future predictions.
 
-# Install these libraries before running the program:
-# pip install yfinance pandas numpy matplotlib scikit-learn
-
 import yfinance as yf
 import pandas as pd
 import numpy as np
