@@ -118,9 +118,6 @@ def main():
         except ValueError:
             print("Invalid. Please enter a whole number")
 
-    # Check the days entered is correct
-    
-
     # Download the stock's information.
     prices = get_stock_data(ticker)
 
