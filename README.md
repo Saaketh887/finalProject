@@ -44,4 +44,10 @@ Scikit-learn
 
 How to Run the Program:
 
+First, install these python libraries: pip install yfinance pandas numpy matplotlib scikit-learn
 
+Next, download the stock.py file and run it: python stock.py
+
+Enter the stock ticker when prompted and enter the number of business days into the future that you wish the software to predict.
+
+The program will show the current price of the stock, the predicted future price, and a graph depicting the comparison between past prices and predicted prices.
