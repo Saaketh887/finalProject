@@ -4,9 +4,9 @@
 # and predicts what the stock price might look like in the future.
 #
 # It will:
-# 1. Download the stock's prices from the past year.
-# 2. Use linear regression to make a prediction.
-# 3. Create a line chart showing past prices and future predictions.
+# Download the stock's prices from the past year.
+# Use linear regression to make the predictions.
+# Create a line chart showing past prices and future predictions.
 
 import yfinance as yf
 import pandas as pd
@@ -17,50 +17,39 @@ from sklearn.linear_model import LinearRegression
 
 
 def get_stock_data(ticker):
-    """Get the stock's closing prices from the past year."""
+    # Gets past year of data for this stock
     stock = yf.Ticker(ticker)
     data = stock.history(period="1y")
 
+    # Only gets the closing price
     return data["Close"]
 
 
 def predict_prices(prices, days_ahead):
-    """Use past stock prices to estimate future prices."""
 
     # Give each trading day a number starting at 0.
     days = np.arange(len(prices)).reshape(-1, 1)
     prices_list = prices.values
 
-    # Teach the model how the stock price has changed over time.
+    # Teaches the model how the stock price has changed over time.
     model = LinearRegression()
     model.fit(days, prices_list)
 
-    # Use the model to estimate prices for upcoming days.
-    future_days = np.arange(
-        len(prices), len(prices) + days_ahead
-    ).reshape(-1, 1)
-
+    # Uses the model to estimate the prices for upcoming days.
+    future_days = np.arange(len(prices), len(prices) + days_ahead).reshape(-1, 1)
     predictions = model.predict(future_days)
 
-    # Dates for the predicted prices, skipping weekends.
-    future_dates = pd.bdate_range(
-        start=prices.index[-1],
-        periods=days_ahead + 1
-    )[1:]
-
+    # Makes the dates for the predicted prices, not including weekends.
+    future_dates = pd.bdate_range(start=prices.index[-1],periods=days_ahead + 1)[1:]
     return pd.Series(predictions, index=future_dates)
 
-
 def show_chart(ticker, prices, future_prices):
-    """Make a chart of the actual and predicted stock prices."""
-
     plt.figure(figsize=(14, 7))
 
-    # Show the stock's actual prices.
-    plt.plot(
-        prices.index,prices.values,label="Past Prices")
+    # Shows the stock's actual prices.
+    plt.plot(prices.index,prices.values,label="Past Prices")
 
-    # Show the predicted prices in orange.
+    # Shows the predicted prices in orange.
     plt.plot(
         future_prices.index,
         future_prices.values,
@@ -73,15 +62,13 @@ def show_chart(ticker, prices, future_prices):
     plt.xlabel("Date")
     plt.ylabel("Price (USD)")
 
-    # Dates easier to read.
-    plt.gca().xaxis.set_major_formatter(
-        mdates.DateFormatter("%m/%d/%Y")
-    )
+    # Dates (x-axis)
+    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%Y"))
 
     plt.xticks(rotation=45)
     plt.tight_layout()
 
-    # Final predicted price on the chart.
+    # Labels the last predicted price on graph.
     last_date = future_prices.index[-1]
     last_price = future_prices.iloc[-1]
 
@@ -92,18 +79,16 @@ def show_chart(ticker, prices, future_prices):
         textcoords="offset points",
         fontsize=12,
         color="tab:orange",
-        va="center"
-    )
-
+        va="center")
+    
     plt.legend()
     plt.show()
 
-
 def main():
-    # Ask the user which stock they want to look up.
+    # Asks the user which stock they want to look up.
     ticker = input("Enter a stock ticker (for example AAPL): ").upper()
 
-    # Ask how many trading days into the future to predict.
+    # Ask how many business days into the future to predict.
     while True:
         try:
             days_ahead = int(input("How many days ahead would you like to predict (1-9999)? "))
@@ -115,27 +100,24 @@ def main():
         except ValueError:
             print("Invalid. Please enter a whole number")
 
-    # Download the stock's information.
+    # Downloads the stock's information.
     prices = get_stock_data(ticker)
 
-    # Check whether any stock information was found.
+    # Checks whether any stock information was found.
     if prices.empty:
         print("***********************************************************")
         print("No stock data found. Please check the ticker and try again.")
         print("***********************************************************")
         return
 
-    # Make predictions using the stock's past performance.
+    # Makes the predictions.
     future_prices = predict_prices(prices, days_ahead)
 
-    # Display the latest actual price and predicted price.
+    # Prints the latest actual price and predicted price.
     print(f"\nLatest stock price: ${prices.iloc[-1]:.2f}")
+    print(f"Predicted price in {days_ahead} business days: "f"${future_prices.iloc[-1]:.2f}")
 
-    print(
-        f"Predicted price in {days_ahead} business days: "
-        f"${future_prices.iloc[-1]:.2f}")
-
-    # Display the chart.
+    # Display the graph.
     show_chart(ticker, prices, future_prices)
 
 # Start the program.
