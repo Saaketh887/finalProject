@@ -1,10 +1,6 @@
-# finalProject
-
 **Stock Price Prediction**
 
 Project by: Saaketh Vemuri
-
-Year: 2026
 
 **Project**:
 
