@@ -1,12 +1,10 @@
 
 # Stock Price Predictor
-# This program lets you enter a stock ticker (such as AAPL)
-# and predicts what the stock price might look like in the future.
+# Final Project
 #
-# It will:
-# Download the stock's prices from the past year.
+# Downloads the stock's prices from the past year.
 # Use linear regression to make the predictions.
-# Create a line chart showing past prices and future predictions.
+# Creates a line chart showing past prices and future predictions.
 
 import yfinance as yf
 import pandas as pd
@@ -64,7 +62,6 @@ def show_chart(ticker, prices, future_prices):
 
     # Dates (x-axis)
     plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%Y"))
-
     plt.xticks(rotation=45)
     plt.tight_layout()
 
