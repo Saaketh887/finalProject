@@ -8,6 +8,10 @@
 
 Project by: Saaketh Vemuri
 
+**Video**:
+
+https://drive.google.com/file/d/1veEXlpzcsHlaLm9Idc-GE2Ulext_ZTZa/view?usp=sharing
+
 **Project**:
 
 The Stock Price Prediction is a Python program that allows users to enter a stock ticker and estimate what its stock price might be in the future.
@@ -69,10 +73,3 @@ Thought this project, I have learned a lot of python libraries that can be used 
 **Limitations**: 
 
 The program uses Linear Regression, which looks at the historical price trends to estimate future prices. There are a lot of independent variables that can change the price for many reasons, so the predictions aren't exactly accurate.
-
-**Video**:
-
-https://drive.google.com/file/d/1veEXlpzcsHlaLm9Idc-GE2Ulext_ZTZa/view?usp=sharing
-
-
-
