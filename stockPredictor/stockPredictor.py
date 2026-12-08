@@ -1,7 +1,7 @@
 
 # Stock Price Predictor
 # Final Project
-#
+# Saaketh Vemuri
 # Downloads the stock's prices from the past year.
 # Use linear regression to make the predictions.
 # Creates a line chart showing past prices and future predictions.
